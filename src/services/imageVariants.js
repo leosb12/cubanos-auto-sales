@@ -6,8 +6,8 @@ const vehicleImageStem = (src) => {
 }
 
 const preparedImageStem = (src) => {
-  const match = /^\/optimized\/v[12]\/vehicles\/(2013-ford-edge|2022-dodge-charger-sxt|2023-dodge-charger-sxt|2016-chevrolet-cruze-lt)\/([a-z0-9-]+)-1600\.webp$/i.exec(src || '')
-  return match ? src.replace(/-1600\.webp$/i, '') : null
+  const match = /^\/optimized\/v[12]\/vehicles\/(2013-ford-edge|2022-dodge-charger-sxt|2023-dodge-charger-sxt|2017-dodge-charger-rt|2016-chevrolet-cruze-lt)\/([a-z0-9-]+)-(1600|1024|768)\.webp$/i.exec(src || '')
+  return match ? src.replace(/-(1600|1024|768)\.webp$/i, '') : null
 }
 
 export const getVehicleCardImage = (src) => {
@@ -30,14 +30,14 @@ export const getVehicleThumbnailImage = (src) => {
 
 export const getVehicleDetailImage = (src) => {
   const stem = preparedImageStem(src)
-  return stem
+  return stem && /-1600\.webp$/i.test(src)
     ? { src, srcSet: `${stem}-960.webp 960w, ${stem}-1600.webp 1600w` }
     : { src }
 }
 
 export const getVehiclePreloadImage = (src) => {
   const stem = preparedImageStem(src)
-  return stem && typeof window !== 'undefined' && window.innerWidth < 768
+  return stem && /-1600\.webp$/i.test(src) && typeof window !== 'undefined' && window.innerWidth < 768
     ? `${stem}-960.webp`
     : src
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import CachedImage from '../components/CachedImage'
 import { availableVehicles } from '../data/vehicles'
@@ -26,6 +26,9 @@ const cruzePhotoAspectRatios = {
 
 function VehicleDetailPage() {
   const { slug } = useParams()
+  const headerRef = useRef(null)
+  const mainImageRef = useRef(null)
+  const imageSelectionRef = useRef(false)
   const vehicle = useMemo(() => vehiclesBySlug[slug], [slug])
   const [selectedImage, setSelectedImage] = useState({
     slug: '',
@@ -43,6 +46,26 @@ function VehicleDetailPage() {
     ? activeImage.split('/').pop().replace(/^2016-chevrolet-cruze-lt-|-1600\.webp$/g, '')
     : ''
   const detailImageAspectRatio = vehicle?.galleryAspectRatios?.[activeImageIndex] || cruzePhotoAspectRatios[cruzePhotoName] || 16 / 10
+
+  useLayoutEffect(() => {
+    // Only a deliberate thumbnail selection can move the page. Measure after
+    // React applies the new photo's aspect ratio, including repeated selections.
+    if (!imageSelectionRef.current) return
+    imageSelectionRef.current = false
+    if (selectedImage.slug !== slug || !mainImageRef.current) return
+
+    const imageTop = mainImageRef.current.getBoundingClientRect().top
+    const visibleTop = (headerRef.current?.getBoundingClientRect().bottom || 0) + 12
+
+    // Leave the reader in place when the photo's top is already visible.
+    // A small tolerance avoids scrolling for insignificant offsets.
+    if (imageTop >= visibleTop - 24) return
+
+    window.scrollTo({
+      top: Math.max(0, window.scrollY + imageTop - visibleTop),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }, [selectedImage, slug])
 
   useEffect(() => {
     if (!vehicle?.seo) return undefined
@@ -140,7 +163,7 @@ function VehicleDetailPage() {
 
   return (
     <div className="vehicle-detail-page min-h-screen bg-slate-100 text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header ref={headerRef} className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
             <img src="/apple-touch-icon.png" alt="Cubanos Auto Sales & Repair LLC logo" width="180" height="180" className="h-8 w-8 shrink-0 rounded-md sm:h-10 sm:w-10" />
@@ -160,7 +183,7 @@ function VehicleDetailPage() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="reveal">
-            <div className="overflow-hidden rounded-2xl bg-transparent shadow-none">
+            <div ref={mainImageRef} className="overflow-hidden rounded-2xl bg-transparent shadow-none">
               <div className="bg-transparent" style={{ aspectRatio: detailImageAspectRatio }}>
                 <CachedImage
                   {...getVehicleDetailImage(activeImage)}
@@ -181,7 +204,10 @@ function VehicleDetailPage() {
                 <button
                   key={`${vehicle.slug}-${image}`}
                   type="button"
-                  onClick={() => setSelectedImage({ slug, src: image })}
+                  onClick={() => {
+                    imageSelectionRef.current = true
+                    setSelectedImage({ slug, src: image })
+                  }}
                   onMouseEnter={() => preloadImages([getVehiclePreloadImage(image)], { idle: false })}
                   onFocus={() => preloadImages([getVehiclePreloadImage(image)], { idle: false })}
                   onTouchStart={() => preloadImages([getVehiclePreloadImage(image)], { idle: false })}

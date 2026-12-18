@@ -271,5 +271,94 @@ export const charger2023 = {
   cashPriceOnly: false,
 }
 
-export const availableVehicles = [fordEdge2013, charger2022, cruze2016, charger2023]
+const charger2017Image = (name, width = 1600) => `/optimized/v1/vehicles/2017-dodge-charger-rt/2017-dodge-charger-rt-${name}-${width}.webp`
+
+export const charger2017 = {
+  id: '2017-dodge-charger-rt',
+  slug: '2017-dodge-charger-rt',
+  model: '2017 Dodge Charger R/T',
+  status: 'available',
+  price: '$17,399',
+  // Owner confirmed 64,723 miles; dashboard photo shows 64,929 mi.
+  // User explicitly chose the owner-confirmed mileage on December 18, 2026.
+  miles: '64,723 mi',
+  engine: '5.7L V8',
+  exteriorColor: 'Black',
+  interiorColor: 'Black',
+  title: 'Clean Title',
+  coverImage: charger2017Image('black-front'),
+  coverAlt: '2017 Dodge Charger R/T black front view with crystal-effect hood',
+  cardAspectRatio: 4 / 3,
+  gallery: [
+    charger2017Image('black-front'),
+    charger2017Image('crystal-effect-hood'),
+    charger2017Image('black-driver-side-front-wheel'),
+    charger2017Image('black-passenger-side-front-wheel'),
+    charger2017Image('black-driver-side-rear-body'),
+    charger2017Image('black-passenger-side-rear-body'),
+    charger2017Image('black-rear-rt-badge'),
+    charger2017Image('black-driver-interior'),
+    charger2017Image('black-front-passenger-interior'),
+    charger2017Image('black-leather-rear-seats', 768),
+    charger2017Image('carplay-radio-and-center-console'),
+    charger2017Image('dashboard-and-odometer'),
+    charger2017Image('backup-camera-display'),
+    charger2017Image('5-7l-v8-engine', 768),
+    charger2017Image('open-trunk', 768),
+    charger2017Image('sunroof-interior', 1024),
+  ],
+  galleryAlt: [
+    '2017 Dodge Charger R/T black exterior front view with crystal-effect hood',
+    '2017 Dodge Charger R/T custom crystal-effect hood paint and hood scoop',
+    '2017 Dodge Charger R/T black driver-side front body and wheel',
+    '2017 Dodge Charger R/T black passenger-side front body and wheel',
+    '2017 Dodge Charger R/T black driver-side rear doors, body, and wheel',
+    '2017 Dodge Charger R/T black passenger-side rear doors, body, and wheel',
+    '2017 Dodge Charger R/T rear view, illuminated taillights, and R/T badge',
+    '2017 Dodge Charger R/T black leather driver seat and cockpit',
+    '2017 Dodge Charger R/T black leather front passenger seat and cabin',
+    '2017 Dodge Charger R/T black leather rear seats and rear cabin vents',
+    '2017 Dodge Charger R/T touchscreen radio and center console',
+    '2017 Dodge Charger R/T dashboard, steering wheel, and instrument cluster',
+    '2017 Dodge Charger R/T backup camera display with parking guidelines',
+    '2017 Dodge Charger R/T 5.7L V8 engine cover',
+    '2017 Dodge Charger R/T open trunk and cargo space',
+    '2017 Dodge Charger R/T interior sunroof and overhead controls',
+  ],
+  galleryAspectRatios: [
+    4 / 3, 3 / 4, 4 / 3, 4 / 3, 4 / 3, 4 / 3, 4 / 3,
+    3024 / 3650, 3024 / 3650, 3 / 4, 4 / 3, 4 / 3,
+    3024 / 3000, 3 / 4, 3 / 4, 4 / 3,
+  ],
+  description:
+    'This 2017 Dodge Charger R/T comes in black with a black leather interior, a 5.7L V8 engine, and 64,723 actual miles. It has a clean title and a distinctive crystal-effect paint finish on the hood. Features include heated, power-adjustable seats, power windows, rear parking sensors, blind-spot monitoring in the side mirrors, and a radio with Apple CarPlay, AM/FM, and Bluetooth. It also comes with four new tires. Bank financing is available. Call us at 270-599-1187 or message us on WhatsApp for more information.',
+  highlights: [
+    '5.7L V8 engine and clean title',
+    'Heated, power-adjustable leather seats and power windows',
+    'Rear parking sensors and blind-spot monitoring',
+    'Apple CarPlay, AM/FM radio, and Bluetooth',
+    'Four new tires and distinctive crystal-effect hood finish',
+    'Bank financing available',
+  ],
+  technicalSpecs: [
+    { label: 'Mileage', value: '64,723 actual miles' },
+    { label: 'Engine', value: '5.7L V8' },
+    { label: 'Trim', value: 'R/T' },
+    { label: 'Exterior', value: 'Black' },
+    { label: 'Interior', value: 'Black leather' },
+    { label: 'Title Status', value: 'Clean Title' },
+  ],
+  seo: {
+    title: '2017 Dodge Charger R/T for Sale in Bowling Green, KY | Cubanos Auto Sales',
+    description: '2017 Dodge Charger R/T for sale in Bowling Green, KY. $17,399, 64,723 miles, 5.7L V8, clean title, heated leather seats and Apple CarPlay. Bank financing available.',
+    imageWidth: 1600,
+    imageHeight: 1200,
+  },
+  inquiryMessage: "I'm interested in the 2017 Dodge Charger R/T.",
+  callCtaLabel: 'Call us',
+  whatsappCtaLabel: 'Message us on WhatsApp',
+  cashPriceOnly: false,
+}
+
+export const availableVehicles = [fordEdge2013, charger2022, cruze2016, charger2023, charger2017]
 
